@@ -26,3 +26,7 @@ Each session ID on the page links to that transcript's own page at `/sessions/<p
 The sessions page has a search field; submitting it opens `/search?q=<phrase>`, which searches every session the page lists — the same discovery and omissions, never limited — for the phrase. Only the text a session page displays is searched: message text plus each tool call's name and JSON input. Tool results, thinking, meta and sidechain records never match. The phrase is matched literally (no regular expressions or wildcards), ignoring case, anywhere inside a displayed message.
 
 Each matching session links to its `/sessions/<path>` page and shows how many of its messages match — a message counts once however often it contains the phrase — and the full text of its first matching message in recorded order. Sessions with the most matching messages come first. When nothing matches, the page reads `no session matches "<phrase>"`; an empty phrase redirects to the sessions page. Every search rereads the transcripts, so new sessions and messages are searchable on the next request, and the phrase and message text are shown literally.
+
+## Where to ask
+
+Ask questions in the team chat channel `#claude-lens`, a placeholder name until the team chooses its real channel.
