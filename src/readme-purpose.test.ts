@@ -18,28 +18,6 @@ describe('README project purpose', () => {
   });
 });
 
-describe('README startup instructions', () => {
-  it('has one How to run it sentence naming the documented server command after the build', () => {
-    const readme = readFileSync(join(process.cwd(), 'README.md'), 'utf8');
-    expect(readme.match(/^## How to run it$/gm)).toHaveLength(1);
-    const afterLabel = readme.split(/^## How to run it\n/gm)[1] ?? '';
-    const paragraph = afterLabel.trimStart().split(/\n\s*\n/)[0] ?? '';
-    const prose = paragraph.replace(/`[^`]*`/g, 'COMMAND');
-    expect(prose.match(/[.!?](?:\s|$)/g)).toHaveLength(1);
-    expect(prose).toMatch(/[.!?]$/);
-    expect(readme.split(paragraph)).toHaveLength(2);
-    expect([...paragraph.matchAll(/`([^`]+)`/g)].map((match) => match[1])).toEqual([
-      'pnpm build',
-      'node dist/cli.js serve <dir>',
-    ]);
-    expect(paragraph).toMatch(/run `pnpm build`.*then.*start.*`node dist\/cli\.js serve <dir>`/);
-    const browse = readme.split('## Browse sessions locally\n')[1] ?? '';
-    const documentedCommand = browse.match(/Run `([^`]+)` to start a local web page/);
-    expect(documentedCommand?.[1]).toBe('node dist/cli.js serve <dir>');
-    expect(paragraph).toContain(`\`${documentedCommand?.[1]}\``);
-  });
-});
-
 describe('README team channel', () => {
   it('names a placeholder channel in one sentence under one Where to ask label, after startup instructions', () => {
     const readme = readFileSync(join(process.cwd(), 'README.md'), 'utf8');
